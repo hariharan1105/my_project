@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #9face6);
+    }
+    nav {
+      background-color: #333;
+      overflow: hidden;
+      border-bottom: 4px solid #4a90e2;
+    }
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 18px;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav a:hover {
+      background-color: #4a90e2;
+      color: black;
+      border-radius: 5px;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      border: 3px solid #4a90e2;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      max-width: 400px;
+      margin: 50px auto;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+      text-shadow: 2px 2px 4px #aaa;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #357abd;
+    }
+    #result {
+      margin-top: 15px;
+      padding: 10px;
+      border: 2px dashed #4a90e2;
+      border-radius: 8px;
+      font-size: 18px;
+      color: #222;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Tax Calculator</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <div class="container">
+    <h2>Tax Calculator</h2>
+    <label for="income">Enter your income (₹):</label><br>
+    <input type="number" id="income" placeholder="Enter income"><br>
+    <button onclick="calculateTax()">Calculate Tax</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function calculateTax() {
+      let income = document.getElementById("income").value;
+      let tax = 0;
+      if (income <= 250000) {
+        tax = 0;
+      } else if (income <= 500000) {
+        tax = (income - 250000) * 0.05;
+      } else if (income <= 1000000) {
+        tax = (250000 * 0.05) + (income - 500000) * 0.2;
+      } else {
+        tax = (250000 * 0.05) + (500000 * 0.2) + (income - 1000000) * 0.3;
+      }
+      document.getElementById("result").innerText =
+        "Your estimated tax is: ₹" + tax.toFixed(2);
+    }
+  </script>
+</body>
+</html>
